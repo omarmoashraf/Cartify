@@ -1,0 +1,179 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - Cartify</title>
+    <link rel="stylesheet" href="~/css/bootstrap.min.css">
+    <link rel="stylesheet" href="~/css/font-awesome.min.css">
+    <link rel="stylesheet" href="~/css/nouislider.min.css">
+    <link rel="stylesheet" href="~/css/slick.css">
+    <link rel="stylesheet" href="~/css/slick-theme.css">
+    <link rel="stylesheet" href="~/css/style.css">
+    <link rel="stylesheet" href="~/css/pages/AdminLayout.css">
+    @await RenderSectionAsync("Styles", required: false)
+
+</head>
+<body>
+    <!-- ADMIN HEADER -->
+    <div class="admin-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h1>@ViewData["PageTitle"]</h1>
+                </div>
+                <div class="col-md-6 text-right">
+                    @* <a asp-area="Admin" asp-controller="Home" asp-action="Index" class="btn btn-outline-light">
+                        <i class="fa fa-arrow-left"></i> Back to Dashboard
+                    </a> *@
+                    <form asp-area="" asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-danger ml-2">
+                            <i class="fa fa-sign-out"></i> Logout
+                        </button>
+                    </form>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+    @{
+        var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+        var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+    }
+
+    <!-- ADMIN NAVIGATION -->
+    <div class="admin-nav">
+        <div class="container">
+            <nav class="nav">
+                <a class="nav-link @(ViewData["PageTitle"] == "Admin Dashboard" ? "active" : "")" asp-area="Admin" asp-controller="" asp-action="">
+                    <i class="fa fa-dashboard"></i> Dashboard
+                </a>
+                <a class="nav-link @(currentController == "Product" ? "active" : "")" asp-area="Admin" asp-controller="Product" asp-action="Index">
+                    <i class="fa fa-cube"></i> Products
+                </a>
+                <a class="nav-link @(currentController == "Order" ? "active" : "")" asp-area="Admin" asp-controller="Order" asp-action="Index">
+                    <i class="fa fa-shopping-cart"></i> Orders
+                </a>
+                <a class="nav-link @(currentController == "Users" ? "active" : "")" asp-area="Admin" asp-controller="User" asp-action="Index">
+                    <i class="fa fa-users"></i> Users
+                </a>
+                <a class="nav-link @(currentController == "Category" ? "active" : "")" asp-area="Admin" asp-controller="Category" asp-action="Index">
+                    <i class="fa fa-tags"></i> Categories
+                </a>
+                @* <a class="nav-link @(currentController == "Reports" ? "active" : "")" asp-area="Admin" asp-controller="Reports" asp-action="Index">
+                    <i class="fa fa-chart-bar"></i> Reports
+                </a> *@
+            </nav>
+        </div>
+    </div>
+
+
+    <main role="main" class="pb-3">
+        @RenderBody()
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="footer">
+        <!-- top footer -->
+        <div class="section">
+            <!-- container -->
+            <div class="container">
+                <!-- row -->
+                <div class="row">
+                    <div class="col-md-3 col-xs-6">
+                        <div class="footer">
+                            <h3 class="footer-title">About Us</h3>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut.</p>
+                            <ul class="footer-links">
+                                <li><a href="#"><i class="fa fa-map-marker"></i>Cairo-Egypt</a></li>
+                                <li><a href="#"><i class="fa fa-phone"></i>+201270532076</a></li>
+                                <li><a href="#"><i class="fa fa-envelope-o"></i>cartify@email.com</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-xs-6">
+                        <div class="footer">
+                            <h3 class="footer-title">Shoping</h3>
+                            <ul class="footer-links">
+                                <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+                                <li><a asp-controller="Store" asp-action="Index">Store</a></li>
+
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-xs-6">
+                        <div class="footer">
+                            <h3 class="footer-title">Information</h3>
+                            <ul class="footer-links">
+                                <li><a asp-controller="Home" asp-action="Contact">Contact Us</a></li>
+                                <li><a asp-controller="Home" asp-action="Privacy">Privacy Policy</a></li>
+                                <li><a asp-controller="Home" asp-action="Policy">Terms & Conditions</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-xs-6">
+                        <div class="footer">
+                            <h3 class="footer-title">Service</h3>
+                            <ul class="footer-links">
+                                <li><a asp-controller="Account" asp-action="Profile">My Account</a></li>
+                                <li><a asp-controller="Cart" asp-action="Index">View Cart</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- /row -->
+            </div>
+            <!-- /container -->
+        </div>
+        <!-- /top footer -->
+        <!-- bottom footer -->
+        <div id="bottom-footer" class="section">
+            <div class="container">
+                <!-- row -->
+                <div class="row">
+                    <div class="col-md-12 text-center">
+
+                        <span class="copyright">
+                            Copyright &copy; 2025 All rights reserved | This template is made with <i class="fa fa-heart-o" aria-hidden="true"></i> by Hassan Abo Ali
+                        </span>
+                    </div>
+                </div>
+                <!-- /row -->
+            </div>
+            <!-- /container -->
+        </div>
+        <!-- /bottom footer -->
+    </footer>
+    <!-- /FOOTER -->
+    <!-- jQuery Plugins -->
+    <script type="text/javascript" src="~/js/jquery.min.js"></script>
+    <script type="text/javascript" src="~/js/bootstrap.min.js"></script>
+    <script type="text/javascript" src="~/js/slick.min.js"></script>
+    <script type="text/javascript" src="~/js/nouislider.min.js"></script>
+    <script type="text/javascript" src="~/js/jquery.zoom.min.js"></script>
+    <script type="text/javascript" src="~/js/main.js"></script>
+
+    @section script{
+
+        <script>
+            // Add click handlers for navigation
+            document.addEventListener('DOMContentLoaded', function() {
+                const navLinks = document.querySelectorAll('.admin-nav .nav-link');
+
+                navLinks.forEach(link => {
+                    link.addEventListener('click', function() {
+                        navLinks.forEach(l => l.classList.remove('active'));
+                        this.classList.add('active');
+                    });
+                });
+            });
+        </script>
+    }
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html> 
